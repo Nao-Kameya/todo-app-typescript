@@ -17,7 +17,11 @@ export const Home = () => {
   };
 
   // 編集の処理
-  const updateTask = (updatedTask: TaskType) => {};
+  const updateTask = (updatedTask: TaskType) => {
+    setTaskList((tasks) =>
+      tasks.map((task) => (task.id === updatedTask.id ? updatedTask : task)),
+    );
+  };
 
   // 削除の処理
   const deleteTask = (taskId: number) => {};
@@ -26,7 +30,7 @@ export const Home = () => {
     <div style={homeStyle}>
       <main style={mainStyle}>
         <RegisterForm addTask={addTask} />
-        <TaskList taskList={taskList} />
+        <TaskList taskList={taskList} updateTask={updateTask} />
       </main>
     </div>
   );
