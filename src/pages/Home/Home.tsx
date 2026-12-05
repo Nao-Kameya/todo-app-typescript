@@ -24,13 +24,19 @@ export const Home = () => {
   };
 
   // 削除の処理
-  const deleteTask = (taskId: number) => {};
+  const deleteTask = (taskId: number) => {
+    setTaskList((tasks) => tasks.filter((task) => task.id !== taskId));
+  };
 
   return (
     <div style={homeStyle}>
       <main style={mainStyle}>
         <RegisterForm addTask={addTask} />
-        <TaskList taskList={taskList} updateTask={updateTask} />
+        <TaskList
+          taskList={taskList}
+          updateTask={updateTask}
+          deleteTask={deleteTask}
+        />
       </main>
     </div>
   );

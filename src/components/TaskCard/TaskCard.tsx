@@ -5,9 +5,10 @@ import * as S from "./TaskCard.styles";
 type Props = {
   task: TaskType;
   updateTask: (updatedTask: TaskType) => void;
+  deleteTask: (taskId: number) => void;
 };
 
-export const TaskCard = ({ task, updateTask }: Props) => {
+export const TaskCard = ({ task, updateTask, deleteTask }: Props) => {
   const { title, detail } = task;
   const [isEditing, setIsEditing] = useState(false);
   const [editedTitle, setEditedTitle] = useState(title);
@@ -38,6 +39,7 @@ export const TaskCard = ({ task, updateTask }: Props) => {
   // 削除ボタン押下時の処理
   const onClickDeleteButton = () => {
     // TODO：ここに削除ボタン押下時の処理を書く
+    deleteTask(task.id);
   };
 
   return isEditing ? (
