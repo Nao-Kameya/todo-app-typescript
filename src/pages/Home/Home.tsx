@@ -25,7 +25,7 @@ export const Home = () => {
   return (
     <div style={homeStyle}>
       <main style={mainStyle}>
-        <RegisterForm addTask={addTask} taskList={taskList} />
+        <RegisterForm addTask={addTask} />
         <TaskList taskList={taskList} />
       </main>
     </div>
