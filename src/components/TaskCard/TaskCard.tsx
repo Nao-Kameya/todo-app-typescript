@@ -1,12 +1,13 @@
-import { useState } from 'react';
-import type { TaskType } from '../../types';
-import * as S from './TaskCard.styles';
+import { useState } from "react";
+import type { TaskType } from "../../types";
+import * as S from "./TaskCard.styles";
 
 type Props = {
   task: TaskType;
+  updateTask: (updatedTask: TaskType) => void;
 };
 
-export const TaskCard = ({ task }: Props) => {
+export const TaskCard = ({ task, updateTask }: Props) => {
   const { title, detail } = task;
   const [isEditing, setIsEditing] = useState(false);
   const [editedTitle, setEditedTitle] = useState(title);
@@ -30,6 +31,8 @@ export const TaskCard = ({ task }: Props) => {
   const onSubmitEditForm = (e: React.FormEvent) => {
     e.preventDefault();
     // TODO：ここに編集確定時の処理を書く
+    updateTask({ id: task.id, title: editedTitle, detail: editedDetail });
+    setIsEditing(false);
   };
 
   // 削除ボタン押下時の処理
@@ -39,7 +42,11 @@ export const TaskCard = ({ task }: Props) => {
 
   return isEditing ? (
     <form style={S.card} onSubmit={onSubmitEditForm}>
-      <input style={S.editInput} value={editedTitle} onChange={(e) => setEditedTitle(e.target.value)} />
+      <input
+        style={S.editInput}
+        value={editedTitle}
+        onChange={(e) => setEditedTitle(e.target.value)}
+      />
       <br />
       <textarea
         style={S.editTextarea}
@@ -49,11 +56,11 @@ export const TaskCard = ({ task }: Props) => {
       />
       <br />
       <div style={S.editActions}>
-        <button style={S.primaryBtn(true)} type='submit'>
-          {'更新'}
+        <button style={S.primaryBtn(true)} type="submit">
+          {"更新"}
         </button>
-        <button style={S.pillBtn} onClick={onClickCancelButton} type='button'>
-          {'キャンセル'}
+        <button style={S.pillBtn} onClick={onClickCancelButton} type="button">
+          {"キャンセル"}
         </button>
       </div>
     </form>
@@ -63,10 +70,10 @@ export const TaskCard = ({ task }: Props) => {
       <p style={S.detail}>{detail}</p>
       <div style={S.viewActions}>
         <button style={S.pillBtn} onClick={onClickEditButton}>
-          {'編集'}
+          {"編集"}
         </button>
         <button style={S.dangerBtn} onClick={onClickDeleteButton}>
-          {'削除'}
+          {"削除"}
         </button>
       </div>
     </div>
